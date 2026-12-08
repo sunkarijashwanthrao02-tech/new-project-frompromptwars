@@ -1,0 +1,130 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for engine/explain.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../index.html">All files</a> / <a href="index.html">engine</a> explain.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>12/12</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">68.75% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>11/16</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>12/12</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { CellMetrics, Facility, Medicine, Recommendation } from '../types/domain';
+import { formatDay, formatNumber } from '../utils/format';
+&nbsp;
+/** Builds an evidence-linked explanation for a recommendation without using an LLM. */
+export const explainRecommendation = (recommendation: Recommendation, recipient: CellMetrics, donor: CellMetrics | null, medicine: Medicine, facilities: Facility[], today: number): string =&gt; {
+  const to = facilities.find((facility) =&gt; facility.id === recipient.facilityId)?.<span class="branch-0 cbranch-no" title="branch not covered" >name ?? recipient.facilityId;</span>
+  if (recommendation.type === 'PROCUREMENT') {
+    const arrival = recommendation.expectedArrivalDay ? formatDay(recommendation.expectedArrivalDay<span class="branch-0 cbranch-no" title="branch not covered" >) : 'the expected lead-time date';</span>
+    return `${to} has ${formatNumber(recipient.daysOfStock, 1)} days of ${medicine.name} at ${formatNumber(recipient.burnRate, 1)} ${medicine.unit}s/day, below the ${medicine.leadTime}-day supplier lead time. Order ${recommendation.quantity} units in ${medicine.packSize}-unit packs; expected arrival is ${arrival}${recommendation.emergency ? ', after projected stockout, so expedite / emergency order is advised' : ''}.`;
+  }
+  const from = facilities.find((facility) =&gt; facility.id === recommendation.donorFacilityId)?.<span class="branch-0 cbranch-no" title="branch not covered" >name ?? 'the donor facility';</span>
+  const stockout = recipient.stockoutDay ? formatDay(recipient.stockoutDay<span class="branch-0 cbranch-no" title="branch not covered" >) : 'the reorder horizon';</span>
+  const keepDays = donor ? donor.daysOfStock - recommendation.quantity / Math.max(0.1, donor.burnRate<span class="branch-0 cbranch-no" title="branch not covered" >) : 0;</span>
+  return `Transfer ${recommendation.quantity} units of ${medicine.name} from ${from} to ${to} (${recommendation.transitKm} km, ~${recommendation.transitMinutes} min). ${to} has ${formatNumber(recipient.daysOfStock, 1)} days of stock at ${formatNumber(recipient.burnRate, 1)} ${medicine.unit}s/day, below the ${medicine.leadTime}-day lead time, and would run out around ${stockout}. ${from} can release near-expiry stock while keeping about ${formatNumber(keepDays, 1)} days of cover. ${medicine.coldChain ? 'Cold-chain rule: this route is within the 30-minute limit. ' : ''}The recipient can use the selected batch before expiry. Forecast confidence: ${recipient.confidence} (MAPE ${formatNumber(recipient.mape, 0)}%). As of ${formatDay(today)}.`;
+};
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-08T16:10:33.285Z
+            </div>
+        <script src="../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../sorter.js"></script>
+        <script src="../block-navigation.js"></script>
+    </body>
+</html>
+    

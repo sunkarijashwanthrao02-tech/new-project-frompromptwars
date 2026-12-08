@@ -1,0 +1,319 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for engine/seed.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../index.html">All files</a> / <a href="index.html">engine</a> seed.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>67/67</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">96.96% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>32/33</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>4/4</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>67/67</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-yes">4800x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">82x</span>
+<span class="cline-any cline-yes">82x</span>
+<span class="cline-any cline-yes">82x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { TODAY } from '../config/params';
+import type { AppState, Facility, Medicine, NetworkRoute, SeedData, Batch } from '../types/domain';
+import { keyFor } from '../utils/format';
+&nbsp;
+export const FACILITIES: Facility[] = [
+  { id: 'city-general', name: 'City General', shortName: 'City General', role: 'Hub', accent: '#0f766e' },
+  { id: 'metro-north', name: 'Metro North', shortName: 'Metro North', role: 'Clinic', accent: '#1e3a5f' },
+  { id: 'riverside', name: 'Riverside', shortName: 'Riverside', role: 'Clinic', accent: '#7c3aed' },
+  { id: 'eastside', name: 'Eastside', shortName: 'Eastside', role: 'Clinic', accent: '#c24153' },
+];
+&nbsp;
+export const MEDICINES: Medicine[] = [
+  { id: 'insulin-glargine', name: 'Insulin Glargine', shortName: 'Insulin Glargine', unit: 'vial', unitCost: 18, packSize: 10, leadTime: 5, reorderThreshold: 50, criticality: 'Critical', coldChain: true, baseRate: 8.5 },
+  { id: 'amoxicillin', name: 'Amoxicillin 500mg', shortName: 'Amoxicillin', unit: 'capsule', unitCost: 0.42, packSize: 20, leadTime: 6, reorderThreshold: 100, criticality: 'Essential', coldChain: false, baseRate: 4.2 },
+  { id: 'ceftriaxone', name: 'Ceftriaxone 1g Inj', shortName: 'Ceftriaxone', unit: 'vial', unitCost: 5.8, packSize: 10, leadTime: 7, reorderThreshold: 45, criticality: 'Essential', coldChain: false, baseRate: 7.8 },
+  { id: 'adrenaline', name: 'Adrenaline 1mg Inj', shortName: 'Adrenaline', unit: 'ampoule', unitCost: 2.2, packSize: 10, leadTime: 6, reorderThreshold: 40, criticality: 'Critical', coldChain: false, baseRate: 5.8 },
+  { id: 'paracetamol-iv', name: 'Paracetamol IV', shortName: 'Paracetamol IV', unit: 'bag', unitCost: 1.25, packSize: 20, leadTime: 4, reorderThreshold: 80, criticality: 'Essential', coldChain: false, baseRate: 5.2 },
+  { id: 'salbutamol', name: 'Salbutamol Inhaler', shortName: 'Salbutamol', unit: 'inhaler', unitCost: 3.4, packSize: 12, leadTime: 8, reorderThreshold: 45, criticality: 'Essential', coldChain: false, baseRate: 2.8 },
+  { id: 'enoxaparin', name: 'Enoxaparin 40mg', shortName: 'Enoxaparin', unit: 'syringe', unitCost: 9.5, packSize: 10, leadTime: 6, reorderThreshold: 35, criticality: 'Essential', coldChain: true, baseRate: 2.6 },
+  { id: 'atorvastatin', name: 'Atorvastatin 20mg', shortName: 'Atorvastatin', unit: 'tablet', unitCost: 0.18, packSize: 50, leadTime: 9, reorderThreshold: 120, criticality: 'Essential', coldChain: false, baseRate: 3.5 },
+  { id: 'azithromycin', name: 'Azithromycin 500mg', shortName: 'Azithromycin', unit: 'tablet', unitCost: 0.95, packSize: 20, leadTime: 7, reorderThreshold: 55, criticality: 'Essential', coldChain: false, baseRate: 2.1 },
+  { id: 'ondansetron', name: 'Ondansetron 4mg Inj', shortName: 'Ondansetron', unit: 'ampoule', unitCost: 1.1, packSize: 20, leadTime: 5, reorderThreshold: 45, criticality: 'Essential', coldChain: false, baseRate: 2.4 },
+];
+&nbsp;
+export const ROUTES: NetworkRoute[] = [
+  { from: 'city-general', to: 'metro-north', km: 6, minutes: 15 }, { from: 'metro-north', to: 'city-general', km: 6, minutes: 15 },
+  { from: 'city-general', to: 'riverside', km: 14, minutes: 30 }, { from: 'riverside', to: 'city-general', km: 14, minutes: 30 },
+  { from: 'city-general', to: 'eastside', km: 22, minutes: 45 }, { from: 'eastside', to: 'city-general', km: 22, minutes: 45 },
+  { from: 'metro-north', to: 'riverside', km: 9, minutes: 20 }, { from: 'riverside', to: 'metro-north', km: 9, minutes: 20 },
+  { from: 'metro-north', to: 'eastside', km: 18, minutes: 40 }, { from: 'eastside', to: 'metro-north', km: 18, minutes: 40 },
+  { from: 'riverside', to: 'eastside', km: 11, minutes: 25 }, { from: 'eastside', to: 'riverside', km: 11, minutes: 25 },
+];
+&nbsp;
+const pseudoRandom = (seed: number): number =&gt; {
+  const value = Math.sin(seed * 12.9898) * 43758.5453;
+  return value - Math.floor(value);
+};
+&nbsp;
+const makeHistory = (facilityIndex: number, medicine: Medicine, rate: number): number[] =&gt; Array.from({ length: 60 }, (_, index) =&gt; {
+  const day = index + 1;
+  const weekdayFactor = [1, 0.94, 1.06, 1.02, 1.1, 1.18, 0.78][day % 7<span class="branch-0 cbranch-no" title="branch not covered" >] ?? 1;</span>
+  const trend = 1 + day * 0.0015;
+  const noise = 0.88 + pseudoRandom(42 + facilityIndex * 17 + medicine.baseRate * 11 + day) * 0.24;
+  return Math.max(1, Math.round(rate * weekdayFactor * trend * noise));
+});
+&nbsp;
+const addBatch = (inventory: Record&lt;string, Batch[]&gt;, batch: Batch): void =&gt; {
+  const key = keyFor(batch.facilityId, batch.medicineId);
+  inventory[key] = [...(inventory[key] ?? []), batch];
+};
+&nbsp;
+export const createSeedData = (): SeedData =&gt; {
+  const inventory: Record&lt;string, Batch[]&gt; = {};
+  const history: Record&lt;string, number[]&gt; = {};
+  const pendingInbound: Record&lt;string, number&gt; = {};
+  FACILITIES.forEach((facility, facilityIndex) =&gt; MEDICINES.forEach((medicine) =&gt; {
+    const key = keyFor(facility.id, medicine.id);
+    const scenarioRate = medicine.id === 'ceftriaxone' &amp;&amp; facility.id === 'metro-north' ? 3 : medicine.id === 'insulin-glargine' &amp;&amp; facility.id === 'riverside' ? 2.5 : medicine.baseRate;
+    history[key] = makeHistory(facilityIndex, medicine, scenarioRate);
+    pendingInbound[key] = 0;
+  }));
+&nbsp;
+  MEDICINES.forEach((medicine) =&gt; FACILITIES.forEach((facility, facilityIndex) =&gt; {
+    let units = Math.round(medicine.baseRate * 18 + 75 + (facility.id === 'city-general' ? 40 : 0));
+    let expiryDay = TODAY + 130;
+    if (facility.id === 'city-general' &amp;&amp; medicine.id === 'ceftriaxone') { units = 29; expiryDay = TODAY + 90; }
+    if (facility.id === 'city-general' &amp;&amp; medicine.id === 'insulin-glargine') { units = 38; expiryDay = TODAY + 100; }
+    if (facility.id === 'metro-north' &amp;&amp; medicine.id === 'ceftriaxone') { units = 140; expiryDay = TODAY + 24; }
+    if (facility.id === 'riverside' &amp;&amp; medicine.id === 'insulin-glargine') { units = 100; expiryDay = TODAY + 20; }
+    if (facility.id === 'eastside' &amp;&amp; medicine.id === 'adrenaline') { units = 24; expiryDay = TODAY + 100; }
+    if (medicine.id === 'adrenaline' &amp;&amp; facility.id !== 'eastside') { units = 55; expiryDay = TODAY + 100; }
+    addBatch(inventory, { id: `${facility.id}-${medicine.id}-01`, batchNo: `${medicine.id.slice(0, 2).toUpperCase()}-${String(facilityIndex + 1)}01`, facilityId: facility.id, medicineId: medicine.id, units, expiryDay });
+    if (facility.id === 'city-general' &amp;&amp; medicine.id === 'amoxicillin') addBatch(inventory, { id: `${facility.id}-${medicine.id}-02`, batchNo: 'AM-2042', facilityId: facility.id, medicineId: medicine.id, units: 80, expiryDay: TODAY + 25 });
+  }));
+&nbsp;
+  const state: AppState = { today: TODAY, inventory, history, pendingInbound, audit: [], version: 1 };
+  return { facilities: FACILITIES, medicines: MEDICINES, routes: ROUTES, state };
+};
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-08T16:10:33.285Z
+            </div>
+        <script src="../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../sorter.js"></script>
+        <script src="../block-navigation.js"></script>
+    </body>
+</html>
+    

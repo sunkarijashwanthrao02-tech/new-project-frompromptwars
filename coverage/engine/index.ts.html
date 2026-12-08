@@ -1,0 +1,256 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for engine/index.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../index.html">All files</a> / <a href="index.html">engine</a> index.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>48/48</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">66% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>33/50</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>3/3</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>48/48</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">80x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { keyFor } from '../utils/format';
+import type { EngineResult, Facility, Medicine, AppState, Recommendation, CellMetrics } from '../types/domain';
+import { forecastDemand } from './forecast';
+import { calculateCellMetrics } from './risk';
+import { buildDonorCandidate, routeBetween } from './matching';
+import { calculateProcurement } from './procurement';
+import { explainRecommendation } from './explain';
+&nbsp;
+/** Runs every pure engine stage once for the current reducer state. */
+export const runEngine = (state: AppState, facilities: Facility[], medicines: Medicine[], routes: Parameters&lt;typeof routeBetween&gt;[0]): EngineResult =&gt; {
+  const cells: CellMetrics[] = [];
+  const forecasts: EngineResult['forecasts'] = {};
+  facilities.forEach((facility) =&gt; medicines.forEach((medicine) =&gt; {
+    const key = keyFor(facility.id, medicine.id);
+    const result = forecastDemand(state.history[key<span class="branch-0 cbranch-no" title="branch not covered" >] ?? [])</span>;
+    forecasts[key] = result.points;
+    cells.push(calculateCellMetrics(facility.id, medicine, state.inventory[key<span class="branch-0 cbranch-no" title="branch not covered" >] ?? [], s</span>tate.today, result, state.pendingInbound[key<span class="branch-0 cbranch-no" title="branch not covered" >] ?? 0)</span>);
+  }));
+  const recommendations: Recommendation[] = [];
+  const reserved: Record&lt;string, number&gt; = {};
+  cells.filter((cell) =&gt; cell.status !== 'HEALTHY').sort((a, b) =&gt; (a.daysOfStock - b.daysOfStock)).forEach((recipient) =&gt; {
+    const medicine = medicines.find((item) =&gt; item.id === recipient.medicineId);
+    if (!medicine || recipient.need &lt;= 0) <span class="branch-0 cbranch-no" title="branch not covered" >return;</span>
+    const donorCandidates = facilities.filter((facility) =&gt; facility.id !== recipient.facilityId).map((facility) =&gt; {
+      const donor = cells.find((cell) =&gt; cell.facilityId === facility.id &amp;&amp; cell.medicineId === recipient.medicineId);
+      if (!donor) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+      const donorKey = keyFor(facility.id, recipient.medicineId);
+      const batches = (state.inventory[donorKey<span class="branch-0 cbranch-no" title="branch not covered" >] ?? []).m</span>ap((batch) =&gt; ({ ...batch, units: Math.max(0, batch.units - (reserved[batch.id] ?? 0)) }));
+      const route = routeBetween(routes, facility.id, recipient.facilityId);
+      if (!route) <span class="branch-0 cbranch-no" title="branch not covered" >return null;</span>
+      const donorForecast = forecastDemand(state.history[donorKey<span class="branch-0 cbranch-no" title="branch not covered" >] ?? [])</span>;
+      return buildDonorCandidate(donor, batches, recipient, medicine, donorForecast, route, state.today);
+    }).filter((candidate): candidate is NonNullable&lt;typeof candidate&gt; =&gt; candidate !== null).sort((a, b) =&gt; b.score - a.score);
+    const best = donorCandidates[0];
+    if (best) {
+      const quantity = Math.min(recipient.need, best.transferable);
+      best.batchIds.forEach((batchId) =&gt; { reserved[batchId] = (reserved[batchId] ?? 0) + quantity; });
+      const donor = cells.find((cell) =&gt; cell.facilityId === best.facilityId &amp;&amp; cell.medicineId === recipient.medicineId<span class="branch-0 cbranch-no" title="branch not covered" >) ?? null;</span>
+      const recommendation: Recommendation = { id: `transfer-${recipient.facilityId}-${recipient.medicineId}`, type: quantity &lt; recipient.<span class="branch-0 cbranch-no" title="branch not covered" >need ? 'SPLIT' : '</span>TRANSFER', facilityId: recipient.facilityId, medicineId: recipient.medicineId, donorFacilityId: best.facilityId, quantity, maxQuantity: quantity, batchIds: best.batchIds, transitKm: best.route.km, transitMinutes: best.route.minutes, urgency: recipient.status, daysToStockout: recipient.stockoutDay ? recipient.stockoutDay - state.<span class="branch-0 cbranch-no" title="branch not covered" >today : null, c</span>onfidence: recipient.confidence, reasoning: '', whyNot: 'Other facilities are below their own buffer or cannot pass recipient usability checks.' };
+      recommendation.reasoning = explainRecommendation(recommendation, recipient, donor, medicine, facilities, state.today);
+      recommendations.push(recommendation);
+      if (quantity &lt; recipient.need) <span class="branch-0 cbranch-no" title="branch not covered" >addProcurement(recommendations, recipient, medicine, state.today, quantity, facilities);</span>
+    } else addProcurement(recommendations, recipient, medicine, state.today, 0, facilities);
+  });
+  const totalAtRiskUnits = cells.reduce((sum, cell) =&gt; sum + cell.nearExpiryUnits, 0);
+  const totalAtRiskValue = cells.reduce((sum, cell) =&gt; sum + cell.nearExpiryValue, 0);
+  return { cells, forecasts, recommendations: recommendations.sort((a, b) =&gt; urgencyValue(b.urgency) - urgencyValue(a.urgency) || (a.<span class="branch-0 cbranch-no" title="branch not covered" >daysToStockout ?? 999) - (b</span>.<span class="branch-0 cbranch-no" title="branch not covered" >daysToStockout ?? 999))</span>, totalAtRiskUnits, totalAtRiskValue, predictedStockouts: cells.filter((cell) =&gt; cell.stockoutDay !== null &amp;&amp; (cell.stockoutDay - state.today) &lt;= 7).length, activeAlerts: cells.filter((cell) =&gt; cell.status !== 'HEALTHY').length + cells.filter((cell) =&gt; cell.nearExpiryUnits &gt; 0).length };
+};
+&nbsp;
+const urgencyValue = (status: CellMetrics['status']): number =&gt; status === 'CRITICAL' ? 3 : status === 'LOW' ? <span class="branch-0 cbranch-no" title="branch not covered" >2 : 1;</span>
+const addProcurement = (recommendations: Recommendation[], cell: CellMetrics, medicine: Medicine, today: number, alreadyCovered: number, facilities: Facility[]): void =&gt; {
+  const procurement = calculateProcurement(cell, medicine, today);
+  if (procurement.quantity &lt;= 0) <span class="branch-0 cbranch-no" title="branch not covered" >return;</span>
+  const recommendation: Recommendation = { id: `procurement-${cell.facilityId}-${cell.medicineId}-${alreadyCovered}`, type: 'PROCUREMENT', facilityId: cell.facilityId, medicineId: cell.medicineId, quantity: procurement.quantity, maxQuantity: procurement.quantity, batchIds: [], urgency: cell.status, daysToStockout: cell.stockoutDay ? cell.stockoutDay - <span class="branch-0 cbranch-no" title="branch not covered" >today : null, c</span>onfidence: cell.confidence, reasoning: '', whyNot: `${facilities.filter((facility) =&gt; facility.id !== cell.facilityId).map((facility) =&gt; facility.name).slice(0, 2).join(' and ')} do not have releasable surplus after their own buffer.`, poQty: procurement.quantity, expectedArrivalDay: procurement.expectedArrivalDay, emergency: procurement.emergency };
+  recommendation.reasoning = explainRecommendation(recommendation, cell, null, medicine, facilities, today);
+  recommendations.push(recommendation);
+};
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-08T16:10:33.285Z
+            </div>
+        <script src="../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../sorter.js"></script>
+        <script src="../block-navigation.js"></script>
+    </body>
+</html>
+    
